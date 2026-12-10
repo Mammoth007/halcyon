@@ -35,9 +35,13 @@ export function showRadar(place) {
   const at = [place.lat, place.lon];
   if (!map) {
     map = L.map('map', { zoomControl: false }).setView(at, 6);
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-      attribution: '© OpenStreetMap contributors © CARTO', maxZoom: 12,
+    const esri = 'https://server.arcgisonline.com/ArcGIS/rest/services';
+    L.tileLayer(`${esri}/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}`, {
+      attribution: 'Tiles © Esri — Esri, HERE, Garmin, OpenStreetMap contributors', maxZoom: 12,
     }).addTo(map);
+    map.createPane('labels').style.zIndex = 650;
+    map.getPane('labels').style.pointerEvents = 'none';
+    L.tileLayer(`${esri}/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { pane: 'labels', maxZoom: 12 }).addTo(map);
     marker = L.circleMarker(at, { radius: 7, color: '#fff', weight: 2, fillColor: '#1d5f7d', fillOpacity: 1 }).addTo(map);
     $('radar-toggle').addEventListener('click', () => loaded && setPlaying(!timer));
     loadFrames();
