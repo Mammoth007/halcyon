@@ -12,9 +12,17 @@
     <section id="view-forecast" class="view"></section>
     <section id="view-radar" class="view" hidden>
       <div id="map"></div>
+      <div class="radar-head"><b>Rain radar</b><small>Rain and snow seen by weather radar over the last hour</small></div>
+      <button id="radar-locate" type="button">Centre on my place</button>
       <div id="radar-bar">
-        <button id="radar-toggle" type="button">Play</button>
-        <span id="radar-time">Loading radar</span>
+        <div class="row">
+          <button id="radar-toggle" type="button" disabled>Play</button>
+          <input id="radar-slider" type="range" min="0" max="0" value="0" aria-label="Radar time" disabled />
+          <span id="radar-time">Loading</span>
+        </div>
+        <div class="legend"><span>Light</span><i></i><span>Heavy</span></div>
+        <p class="note">Radar only covers areas with radar stations, so a blank map does not always mean dry.</p>
+        <p class="credit">Weather data by <a href="https://www.rainviewer.com">RainViewer</a> · Map © Esri, OpenStreetMap contributors</p>
       </div>
     </section>
     <section id="view-places" class="view" hidden></section>

@@ -38,6 +38,6 @@ export async function searchPlaces(query) {
 
 export async function fetchRadarFrames() {
   const data = await getJson(RADAR);
-  const frames = [...(data.radar?.past || []), ...(data.radar?.nowcast || [])];
+  const frames = data.radar?.past || []; // free tier: past 2 hours only
   return frames.map((f) => ({ time: f.time, url: `${data.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png` }));
 }
