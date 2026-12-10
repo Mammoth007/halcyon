@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#dfe9ef" />
+  <title>Halcyon</title>
+  <link rel="stylesheet" href="/src/styles.css" />
+</head>
+<body data-theme="day">
+  <main id="app">
+    <section id="view-forecast" class="view"></section>
+    <section id="view-radar" class="view" hidden>
+      <div id="map"></div>
+      <div id="radar-bar">
+        <button id="radar-toggle" type="button">Play</button>
+        <span id="radar-time">Loading radar</span>
+      </div>
+    </section>
+    <section id="view-places" class="view" hidden></section>
+  </main>
+  <nav id="tabs">
+    <button data-tab="forecast" class="active" type="button">Forecast</button>
+    <button data-tab="radar" type="button">Radar</button>
+    <button data-tab="places" type="button">Places</button>
+  </nav>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
