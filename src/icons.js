@@ -24,9 +24,10 @@ function kind(code, isDay) {
   return ['cloud', 'Cloudy'];
 }
 
+export const skyOf = (code, isDay = 1) => kind(code, isDay)[0];
 export const describe = (code, isDay = 1) => kind(code, isDay)[1];
 
 export function icon(code, isDay = 1) {
   const [name] = kind(code, isDay);
-  return `<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${parts[name]}</svg>`;
+  return `<svg class="icon icon--${name}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${parts[name]}</svg>`;
 }

@@ -7,6 +7,7 @@ const ESRI = 'https://server.arcgisonline.com/ArcGIS/rest/services/Canvas';
 const HOME_ZOOM = 7; // radar tiles stop at zoom 7 on the free tier
 const FRAME_MS = 700;
 const MAX_FRAMES = 7; // last hour at 10-minute steps; keeps requests under the API rate limit
+const label = (name) => Object.assign(document.createElement('span'), { textContent: name }); // textContent: place names come from an API
 const $ = (id) => document.getElementById(id);
 
 let map, marker, home, frames = [], layers = [], index = 0, timer = null;
@@ -59,7 +60,7 @@ function build(place) {
   map.getPane('labels').style.pointerEvents = 'none';
   L.tileLayer(`${ESRI}/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}`, { pane: 'labels', maxZoom: 9 }).addTo(map);
   marker = L.circleMarker([place.lat, place.lon], { radius: 7, color: '#fff', weight: 2, fillColor: '#1d5f7d', fillOpacity: 1 })
-    .bindTooltip(place.name, { permanent: true, direction: 'top', offset: [0, -8], className: 'pin-label' })
+    .bindTooltip(label(place.name), { permanent: true, direction: 'top', offset: [0, -8], className: 'pin-label' })
     .addTo(map);
 
   $('radar-toggle').addEventListener('click', () => setPlaying(!timer));
@@ -73,7 +74,7 @@ export function showRadar(place) {
   home = [place.lat, place.lon];
   if (!map) build(place);
   if (moved) {
-    marker.setLatLng(home).setTooltipContent(place.name);
+    marker.setLatLng(home).setTooltipContent(label(place.name));
     map.setView(home, HOME_ZOOM);
   }
   map.invalidateSize();

@@ -2,21 +2,27 @@ name: Build APK
 on:
   push: { branches: [main] }
   workflow_dispatch:
+permissions:
+  contents: read
 jobs:
   apk:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 20, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
-      - run: npm install
+      - run: npm ci
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high
+        continue-on-error: true
       - run: npm run build
       - run: npx cap add android
-      - name: Add location permissions
+      - name: Harden Android manifest
         run: |
           f=android/app/src/main/AndroidManifest.xml
+          sed -i 's/android:allowBackup="true"/android:allowBackup="false"/' $f
           grep -q ACCESS_FINE_LOCATION $f || sed -i 's#</manifest>#    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />\n    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />\n</manifest>#' $f
       - run: npx cap sync android
       - run: ./gradlew assembleDebug

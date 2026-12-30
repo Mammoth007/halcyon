@@ -4,7 +4,7 @@ const GEOCODE = 'https://geocoding-api.open-meteo.com/v1/search';
 const RADAR = 'https://api.rainviewer.com/public/weather-maps.json';
 
 async function getJson(url) {
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(12000) });
   if (!res.ok) throw new Error(`Request failed (${res.status})`);
   return res.json();
 }
@@ -22,11 +22,14 @@ export function fetchForecast({ lat, lon }, units) {
     hourly: 'temperature_2m,weather_code,precipitation_probability,is_day',
     daily: 'weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset,uv_index_max,precipitation_probability_max',
   });
-  return getJson(`${FORECAST}?${params}`);
+  return getJson(`${FORECAST}?${params}`).then((d) => {
+    if (!d?.current || !d?.daily || !d?.hourly) throw new Error('Unexpected response');
+    return d;
+  });
 }
 
 export async function searchPlaces(query) {
-  const params = new URLSearchParams({ name: query, count: 6, language: 'en' });
+  const params = new URLSearchParams({ name: query.trim().slice(0, 60), count: 6, language: 'en' });
   const data = await getJson(`${GEOCODE}?${params}`);
   return (data.results || []).map((r) => ({
     name: r.name,

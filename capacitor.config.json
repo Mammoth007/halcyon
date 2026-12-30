@@ -1,1 +1,3 @@
-{ "appId": "com.halcyon.weather", "appName": "Halcyon", "webDir": "dist", "backgroundColor": "#dfe9ef" }
+{ "appId": "com.halcyon.weather", "appName": "Halcyon", "webDir": "dist", "backgroundColor": "#1f5fc4",
+  "loggingBehavior": "production",
+  "android": { "allowMixedContent": false } }

@@ -3,11 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#dfe9ef" />
+  <meta name="theme-color" content="#1f5fc4" />
   <title>Halcyon</title>
+  <meta name="referrer" content="no-referrer" />
+  <meta name="description" content="Live weather and rain radar." />
   <link rel="stylesheet" href="/src/styles.css" />
 </head>
-<body data-theme="day">
+<body data-sky="sun" data-day="1">
+  <div id="sky" aria-hidden="true"></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
   <main id="app">
     <section id="view-forecast" class="view"></section>
     <section id="view-radar" class="view" hidden>
