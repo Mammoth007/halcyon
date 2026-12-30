@@ -12,7 +12,7 @@
   "dependencies": {
     "@capacitor/android": "^6.2.4",
     "@capacitor/core": "^6.2.4",
-    "@capacitor/geolocation": "^6.1.1",
+    "@capacitor/geolocation": "^9.0.1",
     "@fontsource-variable/outfit": "^5.0.0",
     "@fontsource/italiana": "^6.0.0",
     "leaflet": "^1.9.4",
